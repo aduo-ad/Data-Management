@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8"/>
+  <style>
+    table{
+      border-collapse: collapse;
+      width: 650px;
+      height: 350px;
+      margin: 100px auto;
+      text-align: center;
+      position: relative;
+    }
+    thead{
+      line-height: 50px;
+      background: #cff3f0;
+    }
+    .btn{
+      margin-left:130px;
+      position: absolute;
+      top: 470px;
+    }
+    .show{
+      position: absolute;
+      top: 520px;
+      margin-left:130px;
+    }
+  </style>
+</head>
+<body>
+<table class="check" border="1">
+  <thead>
+  <tr>
+    <th>选项</th>
+    <th>编号</th>
+    <th>封面</th>
+    <th>购书人</th>
+    <th>性别</th>
+    <th>购书价</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td><input id="checkBox1" type="checkbox"></td>
+    <td>1001</td>
+    <td><img src="./newman/home/img/index_xb2.png" alt="0"></td>
+    <td>李小明</td>
+    <td>男</td>
+    <td>35.60元</td>
+  </tr>
+  <tr>
+    <td><input id="checkBox2" type="checkbox"></td>
+    <td>1002</td>
+    <td><img src="./newman/home/img/index_xb4.png" alt="1"></td>
+    <td>刘明明</td>
+    <td>女</td>
+    <td>15.28元</td>
+  </tr>
+  <tr>
+    <td><input id="checkBox3" type="checkbox"></td>
+    <td>1003</td>
+    <td><img src="./newman/home/img/index_xb3.png" alt="2"></td>
+    <td>张小星</td>
+    <td>女</td>
+    <td>65.21元</td>
+  </tr>
+  </tbody>
+</table>
+<div class="btn">
+  <span><input id="checkAll" type="checkbox"/>全选</span>
+  <span><input id="DEL" type="button" value="删除"/></span>
+</div>
+<img src="./newman/home/img/index_xb3.png" alt="" class="show"/>
+
+</body>
+<script src="jquery.js"></script>
+<script>
+  // 隔行有颜色区分
+  $('.check tbody tr:nth-child(odd)').css('background-color','#d8d6d6');
+  // 设置全选能否全部选中
+  $('#checkAll').change(function(){//当#checkAll域发生变化时执行函数中的内容；
+    if(this.checked){
+      $('.check input[type="checkbox"]').prop("checked","checked");
+    }
+    else{
+      $('.check input[type="checkbox"]').prop("checked",false);
+    }
+    // if(this.checked){
+    //   $('tbody input[type="checkbox"]').attr("checked","checked");
+    // }
+    // else{
+    //   $('tbody input[type="checkbox"]').attr("checked",false);
+    // }
+    //     prop() vs attr()
+    //     attr("checked") 只会改变 HTML 属性，不会同步到 DOM 的实时状态。
+    //     prop("checked") 会直接修改 DOM 元素的属性值，能立即反映到 UI 上。
+  });
+  // 设置删除操作
+  $('#DEL').click(function(){
+    let chkall = $('tbody input[type="checkbox"]');
+    if(chkall.length > 0){
+      $.each(chkall, function(index, value){
+        if(this.checked){
+          $(chkall[index]).parent().parent().empty();
+        }
+      })
+      // $.each(chkall, function(index, value) {
+      //    上述方法是用来遍历数组、对象或类数组
+      //   // index: 当前索引（数组）或键（对象）
+      //   // value: 当前元素的值
+      // });
+    }
+  });
+  // 鼠标悬停在图片上的时候放大图片
+  $('.check img').mousemove(function(){
+    $('.show').prop('src',$(this).attr('src'));
+    //prop("checked") 会直接修改 DOM 元素的属性值，能立即反映到 UI 上。
+  })
+</script>
+</html>
+
+
+
